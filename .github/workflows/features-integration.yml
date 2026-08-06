@@ -14,13 +14,13 @@ concurrency: # Auto-cancel existing runs in the PR when a new commit is pushed
 
 jobs:
   build-docker-image:
-    runs-on: ubuntu-latest
+    runs-on: uipath-ubuntu-latest
     permissions:
       actions: write
       contents: read
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
@@ -56,7 +56,7 @@ jobs:
           cp ./develop/docker-compose/docker-compose.yml /tmp/docker-compose.yml
 
       - name: Upload Docker artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f  # v6.0.0
         with:
           name: temporal-server-docker
           path: |
@@ -69,7 +69,7 @@ jobs:
 
   feature-tests-ts:
     needs: build-docker-image
-    uses: temporalio/features/.github/workflows/typescript.yaml@main
+    uses: temporalio/features/.github/workflows/typescript.yaml@3571c0d39d8d2efccb403b1ae80255d649127788  # main
     with:
       # This field is not actually used by these workflow if docker-image-artifact-name
       # is set, but it's marked as required, so supply some string.
@@ -79,7 +79,7 @@ jobs:
 
   feature-tests-go:
     needs: build-docker-image
-    uses: temporalio/features/.github/workflows/go.yaml@main
+    uses: temporalio/features/.github/workflows/go.yaml@3571c0d39d8d2efccb403b1ae80255d649127788  # main
     with:
       version: __latest_features_docker_image__
       version-is-repo-ref: false
@@ -87,7 +87,7 @@ jobs:
 
   feature-tests-go-chasm-scheduler:
     needs: build-docker-image
-    uses: temporalio/features/.github/workflows/go.yaml@main
+    uses: temporalio/features/.github/workflows/go.yaml@3571c0d39d8d2efccb403b1ae80255d649127788  # main
     with:
       version: __latest_features_docker_image__
       version-is-repo-ref: false
@@ -102,7 +102,7 @@ jobs:
 
   feature-tests-python:
     needs: build-docker-image
-    uses: temporalio/features/.github/workflows/python.yaml@main
+    uses: temporalio/features/.github/workflows/python.yaml@3571c0d39d8d2efccb403b1ae80255d649127788  # main
     with:
       version: __latest_features_docker_image__
       version-is-repo-ref: false
@@ -110,7 +110,7 @@ jobs:
 
   feature-tests-java:
     needs: build-docker-image
-    uses: temporalio/features/.github/workflows/java.yaml@main
+    uses: temporalio/features/.github/workflows/java.yaml@3571c0d39d8d2efccb403b1ae80255d649127788  # main
     with:
       version: __latest_features_docker_image__
       version-is-repo-ref: false
@@ -118,7 +118,7 @@ jobs:
 
   feature-tests-dotnet:
     needs: build-docker-image
-    uses: temporalio/features/.github/workflows/dotnet.yaml@main
+    uses: temporalio/features/.github/workflows/dotnet.yaml@3571c0d39d8d2efccb403b1ae80255d649127788  # main
     with:
       version: __latest_features_docker_image__
       version-is-repo-ref: false
@@ -126,7 +126,7 @@ jobs:
 
   feature-tests-ruby:
     needs: build-docker-image
-    uses: temporalio/features/.github/workflows/ruby.yaml@main
+    uses: temporalio/features/.github/workflows/ruby.yaml@3571c0d39d8d2efccb403b1ae80255d649127788  # main
     with:
       version: __latest_features_docker_image__
       version-is-repo-ref: false
@@ -142,7 +142,7 @@ jobs:
       - feature-tests-java
       - feature-tests-dotnet
       - feature-tests-ruby
-    runs-on: ubuntu-latest
+    runs-on: uipath-ubuntu-latest
     if: always()
     env:
       RESULTS: ${{ toJSON(needs.*.result) }}
